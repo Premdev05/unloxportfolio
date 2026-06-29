@@ -1,0 +1,247 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --linen: #eae6df; /* page background */
+  --surface: #f7f5f0; /* card / panel background */
+  --ink: #3f4238; /* primary text, deep moss */
+  --ink-soft: #5c6354; /* secondary text, muted olive */
+  --sage: #7a8b6f; /* primary accent */
+  --sage-deep: #5e7253; /* hover / active accent */
+  --clay: #b6a28a; /* secondary accent, warm taupe */
+  --line: #d8d2c5; /* hairline borders */
+  --shadow: rgba(63, 66, 56, 0.08);
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --max-width: 1040px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--linen);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  border-radius: 10%;
+}
+
+h1 {
+  color: var(--ink);
+  padding-left: 20px;
+}
+
+h2 {
+  color: var(--ink);
+}
+
+a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 20px;
+}
+a:hover {
+  color: var(--ink-soft);
+}
+
+li {
+  list-style-type: none;
+  font-size: larger;
+  color: var(--ink-soft);
+}
+
+p {
+  color: var(--ink-soft);
+}
+
+.seam {
+  border: none;
+  border-top: 1.5px dashed var(--clay);
+  margin: 0;
+}
+
+.site-header {
+  height: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5em 3em;
+  position: sticky;
+}
+
+.navbar {
+  display: flex;
+  gap: 1em;
+  padding-right: 20px;
+}
+
+.home {
+  padding: 3em;
+  display: flex;
+  justify-content: space-between;
+}
+
+.about,
+.skill,
+.project {
+  display: block;
+  text-align: center;
+  padding: 0.5em 3em;
+}
+
+.skillslist {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.projectcard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.footer {
+  text-align: center;
+  padding: 0.5em 3em;
+}
+
+.projectcard > div {
+  background-color: var(--line);
+  padding: 10px;
+  border-radius: 20%;
+  box-shadow: var(--shadow);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 0.5em 3em;
+}
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.contact-list li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.contact-list li:first-child {
+  border-top: none;
+}
+.contact-icon {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--surface);
+  background: var(--sage-deep);
+  border-radius: 5px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.contact-detail .label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+.contact-detail .value {
+  font-size: 1rem;
+}
+
+form.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+form.contact-form label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+  display: block;
+}
+form.contact-form input,
+form.contact-form textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 6px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+form.contact-form input:focus,
+form.contact-form textarea:focus {
+  border-color: var(--sage-deep);
+  outline: none;
+}
+form.contact-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.1s ease;
+}
+.btn:hover {
+  background: var(--ink);
+  color: var(--linen);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--sage-deep);
+  border-color: var(--sage-deep);
+  color: var(--surface);
+}
+.btn-primary:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--linen);
+}
